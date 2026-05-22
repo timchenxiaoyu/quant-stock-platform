@@ -2,6 +2,10 @@
 
 基于 Qlib + Tushare Pro 的个人全流程 A 股量化选股平台。
 
+## 界面预览
+
+![模型训练](docs/screenshots/model-training.png)
+
 ## 功能模块
 
 - **数据管道** — Tushare Pro 数据采集，自动转换 Qlib 格式，每日增量更新
