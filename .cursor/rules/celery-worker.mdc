@@ -1,0 +1,30 @@
+---
+description: Celery worker 启动与管理规范，避免多实例冲突
+globs: backend/**/*.py
+alwaysApply: false
+---
+
+# Celery Worker 管理规范
+
+## 禁止在后台启动 Celery Worker
+
+- **绝对不要**使用 Task tool 或 Shell 的 `block_until_ms: 0` 在后台启动 celery worker
+- celery worker 必须由用户在终端中手动启动，或使用 `scripts/start_worker.sh`
+- 后台启动的 worker 进程会残留，与用户手动启动的 worker 竞争任务队列
+
+## 启动方式
+
+```bash
+# 推荐：使用启动脚本（自动清理旧进程）
+./scripts/start_worker.sh
+
+# 或手动启动（需先确认没有旧进程）
+cd backend
+celery -A app.celery_app:celery_app worker -l info -Q data,model,backtest,trading -c 2
+```
+
+## 排查 worker 问题时
+
+1. 先用 `ps aux | grep 'celery.*worker'` 检查是否有多个 worker 进程
+2. 如有旧进程，用 `kill <pid>` 清理后再启动新 worker
+3. 队列清理需指定所有队列：`celery -A app.celery_app:celery_app purge -Q model,data,backtest,trading -f`

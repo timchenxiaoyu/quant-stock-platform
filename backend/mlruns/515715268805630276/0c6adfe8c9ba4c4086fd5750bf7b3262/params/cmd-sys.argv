@@ -1,0 +1,1 @@
+/Users/chenxy/miniconda3/envs/quant/bin/celery -A app.celery_app:celery_app worker -l info -Q data,model,backtest,trading --pool=solo

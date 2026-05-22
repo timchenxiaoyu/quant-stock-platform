@@ -1,0 +1,14 @@
+artifact_uri: file:///Users/chenxy/Projects/quant-stock-platform/backend/mlruns/515715268805630276/98f28d559f23453aa621210fd97a32d8/artifacts
+end_time: null
+entry_point_name: ''
+experiment_id: '515715268805630276'
+lifecycle_stage: active
+run_id: 98f28d559f23453aa621210fd97a32d8
+run_name: mlflow_recorder
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1777810127710
+status: 1
+tags: []
+user_id: chenxy
